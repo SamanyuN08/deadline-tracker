@@ -1,10 +1,15 @@
+import java.time.LocalDateTime;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("--Deadline Tracker--");
-        System.out.println("1. Add Deadline");
-        System.out.println("2. View this week");
-        System.out.println("3. Mark a deadline done");
-        System.out.println("4. Delete a deadline");
-        System.out.println("5. Quit");
+
+        Deadline project = new Deadline("CS 180", "Project 4", "Assignment",
+                LocalDateTime.of(2026, 12, 4, 23, 59));
+        Deadline quiz = new Deadline("MA 161", "Quiz 12", "Quiz",
+                LocalDateTime.of(2026, 12, 1, 9, 30));
+
+        System.out.println(project);
+        System.out.println(quiz);
     }
 }

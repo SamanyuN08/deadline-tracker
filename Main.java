@@ -1,5 +1,6 @@
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -15,7 +16,7 @@ public class Main {
         while (running) {
             printMenu();
 
-            String choice = scanner.nextLine();
+            String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> addDeadline();
                 case "2" -> viewDeadlines();
@@ -39,14 +40,10 @@ public class Main {
     }
 
     private static void addDeadline() {
-        System.out.println("Course (ex: CS 180): ");
-        String course = scanner.nextLine();
-        System.out.println("Title (ex: Project 4): ");
-        String title = scanner.nextLine();
-        System.out.println("Type (ex: Assignment, Quiz, Exam): ");
-        String type = scanner.nextLine();
-        System.out.println("Due Date (yyyy-MM-dd HH:mm , ex: 2026-12-02 23:59): ");
-        LocalDateTime duedate = LocalDateTime.parse(scanner.nextLine(), INPUT_FORMAT);
+        String course = promptText("Course (ex: CS 180): ");
+        String title = promptText("Title (ex: Project 4): ");
+        String type = promptText("Type (ex: Assignment, Quiz, Exam): ");
+        LocalDateTime duedate = promptDate();
 
         deadlines.add(new Deadline(course, title, type, duedate));
         System.out.println("Added " + title);
@@ -62,4 +59,34 @@ public class Main {
         }
     }
 
+    private static String promptText(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if(input.isEmpty()) {
+                System.out.println("Not allowed. Please try again.");
+            } else if (input.contains(",")) {
+                System.out.println("Commas are not allowed. Please try again.");
+            } else {
+                return input;
+            }
+        }
+    }
+
+    private static LocalDateTime promptDate() {
+        while (true) {
+            System.out.println("Due Date (yyyy-MM-dd HH:mm, ex: 2026-12-02 23:59): ");
+            String input = scanner.nextLine().trim();
+            try {
+                LocalDateTime date = LocalDateTime.parse(input, INPUT_FORMAT);
+                if(date.isBefore(LocalDateTime.now())) {
+                    System.out.println("Date Invalid. Enter a FUTURE date.");
+            } else {
+                return date;
+            }
+            }   catch (DateTimeParseException e) {
+                System.out.println("Invalid date format. Please try again.");
+            }
+        }
+    }
 }

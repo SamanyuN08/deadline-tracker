@@ -3,7 +3,7 @@ import java.time.format.DateTimeFormatter;
 
 public class Deadline {
     private static final DateTimeFormatter DISPLAY_FORMAT = 
-    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    DateTimeFormatter.ofPattern("EEE MMM d, h:mm a");
 
     private final String course;
     private final String title;
@@ -39,7 +39,7 @@ public class Deadline {
         return done;
     }
 
-    public void markDone(boolean done) {
+    public void markDone() {
         done = true;
     }
 

@@ -67,9 +67,9 @@ public class Deadline {
     public String toString() {
         String status = "";
         if (done) {
-            status = " [Done]";
+            status = "[Done] ";
         } else if (isDueSoon()) {
-            status = " [Due Soon]";
+            status = "[Due Soon] ";
         }
         return status + course + " | " + title + " | " + type
         + " | due " + due.format(DISPLAY_FORMAT);

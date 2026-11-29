@@ -58,9 +58,20 @@ public class Deadline {
         return deadline;
     }
 
+    public boolean isDueSoon() {
+        LocalDateTime now = LocalDateTime.now();
+        return !done && due.isAfter(now) && due.isBefore(now.plusHours(48));
+    }
+
     @Override
     public String toString() {
-        return course + " | " + title + " | " + type
-                + " | due " + due.format(DISPLAY_FORMAT);
+        String status = "";
+        if (done) {
+            status = " [Done]";
+        } else if (isDueSoon()) {
+            status = " [Due Soon]";
+        }
+        return status + course + " | " + title + " | " + type
+        + " | due " + due.format(DISPLAY_FORMAT);
     }
 }

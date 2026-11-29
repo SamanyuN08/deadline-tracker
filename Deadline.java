@@ -1,9 +1,11 @@
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Deadline {
-    private static final DateTimeFormatter DISPLAY_FORMAT = 
-    DateTimeFormatter.ofPattern("EEE MMM d, h:mm a");
+
+    private static final DateTimeFormatter DISPLAY_FORMAT
+            = DateTimeFormatter.ofPattern("EEE MMM d, h:mm a");
 
     private final String course;
     private final String title;
@@ -43,9 +45,22 @@ public class Deadline {
         done = true;
     }
 
+    public String toCSV() {
+        return course + "," + title + "," + type + "," + due + "," + done;
+    }
+
+    public static Deadline fromCSV(String line) {
+        String[] parts = line.split(",");
+        Deadline deadline = new Deadline(parts[0], parts[1], parts[2], LocalDateTime.parse(parts[3]));
+        if (Boolean.parseBoolean(parts[4])) {
+            deadline.markDone();
+        }
+        return deadline;
+    }
+
     @Override
     public String toString() {
-        return course + " | " + title + " | " + type 
-        + " | due " + due.format(DISPLAY_FORMAT);
+        return course + " | " + title + " | " + type
+                + " | due " + due.format(DISPLAY_FORMAT);
     }
 }

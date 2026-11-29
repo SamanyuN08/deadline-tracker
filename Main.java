@@ -1,3 +1,4 @@
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -5,11 +6,12 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    private static final DateTimeFormatter INPUT_FORMAT =    
-    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    private static final DateTimeFormatter INPUT_FORMAT
+            = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private static final Scanner scanner = new Scanner(System.in);
-    private static final ArrayList<Deadline> deadlines = new ArrayList<>();
+    private static final ArrayList<Deadline> deadlines = deadlineStorage.load();
 
     public static void main(String[] args) {
         boolean running = true;
@@ -18,12 +20,17 @@ public class Main {
 
             String choice = scanner.nextLine().trim();
             switch (choice) {
-                case "1" -> addDeadline();
-                case "2" -> viewDeadlines();
-                case "3" , "4" -> System.out.println("Not implemented yet.");
-                case "5" -> running = false;
-                default -> System.out.println("Invalid choice. Please try again.");
-            } 
+                case "1" ->
+                    addDeadline();
+                case "2" ->
+                    viewDeadlines();
+                case "3", "4" ->
+                    System.out.println("Not implemented yet.");
+                case "5" ->
+                    running = false;
+                default ->
+                    System.out.println("Invalid choice. Please try again.");
+            }
         }
         System.out.println("Exiting Deadline Tracker. Goodbye!");
     }
@@ -46,6 +53,7 @@ public class Main {
         LocalDateTime duedate = promptDate();
 
         deadlines.add(new Deadline(course, title, type, duedate));
+        deadlineStorage.save(deadlines);
         System.out.println("Added " + title);
     }
 
@@ -54,8 +62,8 @@ public class Main {
             System.out.println("No deadlines yet.");
             return;
         }
-        for(int i = 0; i < deadlines.size(); i++) {
-            System.out.println((i+1) + ". " + deadlines.get(i));
+        for (int i = 0; i < deadlines.size(); i++) {
+            System.out.println((i + 1) + ". " + deadlines.get(i));
         }
     }
 
@@ -63,7 +71,7 @@ public class Main {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
-            if(input.isEmpty()) {
+            if (input.isEmpty()) {
                 System.out.println("Not allowed. Please try again.");
             } else if (input.contains(",")) {
                 System.out.println("Commas are not allowed. Please try again.");
@@ -79,12 +87,12 @@ public class Main {
             String input = scanner.nextLine().trim();
             try {
                 LocalDateTime date = LocalDateTime.parse(input, INPUT_FORMAT);
-                if(date.isBefore(LocalDateTime.now())) {
+                if (date.isBefore(LocalDateTime.now())) {
                     System.out.println("Date Invalid. Enter a FUTURE date.");
-            } else {
-                return date;
-            }
-            }   catch (DateTimeParseException e) {
+                } else {
+                    return date;
+                }
+            } catch (DateTimeParseException e) {
                 System.out.println("Invalid date format. Please try again.");
             }
         }

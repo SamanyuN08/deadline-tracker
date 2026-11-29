@@ -51,6 +51,9 @@ public class Deadline {
 
     public static Deadline fromCSV(String line) {
         String[] parts = line.split(",");
+        if (parts.length != 5) {
+            throw new IllegalArgumentException("Expecting 5 fields but found " + parts.length);
+        }
         Deadline deadline = new Deadline(parts[0], parts[1], parts[2], LocalDateTime.parse(parts[3]));
         if (Boolean.parseBoolean(parts[4])) {
             deadline.markDone();

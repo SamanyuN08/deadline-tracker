@@ -33,6 +33,8 @@ public class Main {
                 case "5" ->
                     deleteDeadline();
                 case "6" ->
+                    viewByCourse();
+                case "7" ->
                     running = false;
                 default ->
                     System.out.println("Invalid choice. Please try again.");
@@ -49,7 +51,8 @@ public class Main {
         System.out.println("3. View Deadlines");
         System.out.println("4. Mark Deadline as Done");
         System.out.println("5. Delete Deadline");
-        System.out.println("6. Exit");
+        System.out.println("6. View by Course");
+        System.out.println("7. Exit");
         System.out.print("Enter your choice: ");
     }
 
@@ -169,5 +172,20 @@ public class Main {
         Deadline removed = deadlines.remove(index);
         deadlineStorage.save(deadlines);
         System.out.println("Deleted: " + removed.getTitle());
+    }
+
+    private static void viewByCourse() {
+        String course = promptText("Course to show (ex: CS 180): ");
+        boolean found = false;
+        for(int i = 0; i < deadlines.size(); i++) {
+            Deadline deadline = deadlines.get(i);
+            if(deadline.getCourse().equalsIgnoreCase(course)) {
+                System.out.println((i + 1) + ". " + deadline);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No Deadlines for " + course + ".");
+        }
     }
 }

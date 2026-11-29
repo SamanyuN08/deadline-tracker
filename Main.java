@@ -28,8 +28,10 @@ public class Main {
                     viewThisWeek();
                 case "3" ->
                     viewDeadlines();
-                case "4", "5" ->
-                    System.out.println("Not implemented yet.");
+                case "4" ->
+                    markDeadlineDone();
+                case "5" ->
+                    deleteDeadline();
                 case "6" ->
                     running = false;
                 default ->
@@ -124,5 +126,48 @@ public class Main {
         if (!found) {
             System.out.println("Nothing due this week.");
         }
+    }
+
+    private static int promptDeadlineIndex(String action) {
+        if(deadlines.isEmpty()) {
+            System.out.println("No deadlines available.");
+            return -1;
+        }
+        viewDeadlines();
+        while (true) {
+            System.out.print("Number to " + action + " (0 to cancel): ");
+            String input = scanner.nextLine().trim();
+            try {
+                int number = Integer.parseInt(input);
+                if(number == 0) {
+                    return -1;
+                }
+                if(number >= 1 && number <= deadlines.size()) {
+                    return number - 1;
+                }
+            } catch (NumberFormatException e) {
+            }
+            System.out.println("Enter a number from 1 to " + deadlines.size() + ", or 0 to cancel: ");
+        }
+    }
+
+    private static void markDeadlineDone() {
+        int index = promptDeadlineIndex("mark as done");
+        if(index == -1) {
+            return;
+        }
+        deadlines.get(index).markDone();
+        deadlineStorage.save(deadlines);
+        System.out.println("Marked done: " + deadlines.get(index).getTitle());
+    }
+
+    private static void deleteDeadline() {
+        int index = promptDeadlineIndex("delete");
+        if (index == -1) {
+            return;
+        }
+        Deadline removed = deadlines.remove(index);
+        deadlineStorage.save(deadlines);
+        System.out.println("Deleted: " + removed.getTitle());
     }
 }

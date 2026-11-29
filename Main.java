@@ -3,6 +3,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 
 public class Main {
@@ -14,6 +15,7 @@ public class Main {
     private static final ArrayList<Deadline> deadlines = deadlineStorage.load();
 
     public static void main(String[] args) {
+        sortByDueDate();
         boolean running = true;
         while (running) {
             printMenu();
@@ -23,10 +25,12 @@ public class Main {
                 case "1" ->
                     addDeadline();
                 case "2" ->
+                    viewThisWeek();
+                case "3" ->
                     viewDeadlines();
-                case "3", "4" ->
+                case "4", "5" ->
                     System.out.println("Not implemented yet.");
-                case "5" ->
+                case "6" ->
                     running = false;
                 default ->
                     System.out.println("Invalid choice. Please try again.");
@@ -39,10 +43,11 @@ public class Main {
         System.out.println();
         System.out.println("-- Deadline Tracker --");
         System.out.println("1. Add Deadline");
-        System.out.println("2. View Deadlines");
-        System.out.println("3. Mark Deadline as Done");
-        System.out.println("4. Delete Deadline");
-        System.out.println("5. Exit");
+        System.out.println("2. View this Week");
+        System.out.println("3. View Deadlines");
+        System.out.println("4. Mark Deadline as Done");
+        System.out.println("5. Delete Deadline");
+        System.out.println("6. Exit");
         System.out.print("Enter your choice: ");
     }
 
@@ -53,6 +58,7 @@ public class Main {
         LocalDateTime duedate = promptDate();
 
         deadlines.add(new Deadline(course, title, type, duedate));
+        sortByDueDate();
         deadlineStorage.save(deadlines);
         System.out.println("Added " + title);
     }
@@ -95,6 +101,28 @@ public class Main {
             } catch (DateTimeParseException e) {
                 System.out.println("Invalid date format. Please try again.");
             }
+        }
+    }
+
+    private static void sortByDueDate() {
+        deadlines.sort(Comparator.comparing(Deadline::getDue));
+    }
+
+    private static void viewThisWeek() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime endOfWeek = now.plusDays(7);
+        boolean found = false;
+
+        for(int i = 0; i < deadlines.size(); i++) {
+            Deadline deadline = deadlines.get(i);
+            boolean withinWeek = deadline.getDue().isAfter(now) && deadline.getDue().isBefore(endOfWeek);
+            if(!deadline.isDone() && withinWeek) {
+                System.out.println((i + 1) + ". " + deadline);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("Nothing due this week.");
         }
     }
 }

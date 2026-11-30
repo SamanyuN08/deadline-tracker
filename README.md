@@ -4,7 +4,7 @@ The deadline tracker is a basic Java command-line tool that keeps all coursework
 
 ## The Problem
 
-As a freshamn at Purdue University, all my assignments for my courses are spread across multiples sites such as brightspace, edstem, and pearson. This makes checking when they are due a time-consuming task and worrisome as I still feel like I'm missing something. To combat this, I build a tool that sorts every deadline into one list, sorted by due, and flags anything that is due within 48 hours.
+As a freshman at Purdue University, all my assignments for my courses are spread across multiple sites such as Brightspace, Ed, and Pearson. This makes checking when they are due a time-consuming task and worrisome as I still feel like I'm missing something. To combat this, I built a tool that sorts every deadline into one list, sorted by due date, and flags anything that is due within 48 hours.
 
 ## How it Works
 
@@ -14,7 +14,7 @@ As a freshamn at Purdue University, all my assignments for my courses are spread
 
 - Deadline.java represents one deadline and knows how to convert itself to and from a CSV line.
 
-- deadlineStorage.java loads 'deadlines.csv' on startup and rewrites it after every change. Blank lines and damaged (don't follow the criteria) are skipped and then given a warning on what better to do.
+- deadlineStorage.java loads deadlines.csv on startup and rewrites it after every change. Blank lines and damaged (lines with missing fields or bad dates) are skipped and then given a warning on what better to do.
 
 ## Tech Stack
 - Language: Java
@@ -24,15 +24,22 @@ As a freshamn at Purdue University, all my assignments for my courses are spread
 
 ## Setup
 1. Install a JDK
-- javac -version to make sure it's approved.
+
+```
+javac -version 
+```
 
 2. Clone and run:
-- git clone https://github.com/SamanyuN08/deadline-tracker 
+```
+git clone https://github.com/SamanyuN08/deadline-tracker 
 cd deadline-tracker
-- javac *.java
+javac *.java
 java Main
+```
 
 ## Example Run
+
+```
 -- Deadline Tracker --
 1. Add Deadline
 2. View this Week
@@ -50,30 +57,32 @@ Due Date (yyyy-MM-dd HH:mm, ex: 2026-12-02 23:59):
 Added Midterm 4
 
 -- Deadline Tracker --
-1. Add Deadline
-2. View this Week
-3. View Deadlines
-4. Mark Deadline as Done
-5. Delete Deadline
-6. View by Course
-7. Exit
+...
+Enter your choice: 2
+1. CS 180 | Midterm 4 | Exam | due Wed Dec 2, 11:59 PM
+
+-- Deadline Tracker --
+...
 Enter your choice: 7
 Exiting Deadline Tracker. Goodbye!
-samanyunarisetty@Mac deadline-tracker % 
+```
 
 ## Roadmap
 
 MVP
-    - Add a deadline (course, title, type, due date) - DONE
-    - Save to and load from a CSV file - DONE
-    - Show deadlines due in the next 7 days, sorted by date - DONE
-    - Flag deadlines due within 48 hours - DONE
-    - Mark a deadlines done or delete it - DONE
-    - Handle bad inputed and damaged files without crashing - DONE
+- [x] Add a deadline (course, title, type, due date)
+- [x] Save to and load from a CSV file
+- [x] Show deadlines due in the next 7 days, sorted by date
+- [x] Flag deadlines due within 48 hours
+- [x] Mark a deadlines done or delete it
+- [x] Handles bad input and damaged files without crashing
 
 Schedule features
-    - Filter deadlines by course - DONE
-    - Import deadlines from a Brightspace calendar (.ics) file
-    - Edit an existing deadline
-    - Recurring deadlines (weekly attendences, quizzes, etc)
-    - Weekly summary per course
+- [x] Filter deadlines by course
+- [ ] Import deadlines from a Brightspace calendar (.ics) file
+- [ ] Edit an existing deadline
+- [ ] Recurring deadlines (weekly attendences, quizzes, etc)
+- [ ] Weekly summary per course
+
+## Demo
+- https://youtu.be/r2fg_elpoKU

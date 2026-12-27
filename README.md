@@ -4,7 +4,7 @@ The deadline tracker is a basic Java command-line tool that keeps all coursework
 
 ## The Problem
 
-As a freshman at Purdue University, all my assignments for my courses are spread across multiple sites such as Brightspace, Ed, and Pearson. This makes checking when they are due a time-consuming task and worrisome as I still feel like I'm missing something. To combat this, I built a tool that sorts every deadline into one list, sorted by due date, and flags anything that is due within 48 hours.
+As a sophomore at Purdue University, all my assignments for my courses are spread across multiple sites such as Brightspace, Ed, and Pearson. This makes checking when they are due a time-consuming task and worrisome as I still feel like I'm missing something. To combat this, I built a tool that sorts every deadline into one list, sorted by due date, and flags anything that is due within 48 hours.
 
 ## How it Works
 
